@@ -1532,3 +1532,22 @@ a:hover {
 
 
 
+
+
+.inst-badge-elsevier {
+    background: linear-gradient(135deg, #FF6C00 0%, #C23508 100%);
+    color: #ffffff !important;
+    font-weight: 700;
+    border: 1px solid rgba(255, 108, 0, 0.5);
+    box-shadow: 0 4px 12px rgba(194, 53, 8, 0.25);
+    padding: 0.5rem 0.85rem;
+    min-width: 100px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.82rem;
+}
+.inst-pill-tag.inst-badge-elsevier {
+    background: linear-gradient(135deg, #FF6C00 0%, #C23508 100%);
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 108, 0, 0.5);
+}
