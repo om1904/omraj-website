@@ -146,45 +146,149 @@ h3, h4 {
     font-style: italic;
 }
 
-/* Editorial Hero Welcome Message Banner */
-.welcome-message-banner {
-    display: inline-flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin: 0.45rem 0 0.35rem;
-    padding: 0.55rem 1.15rem;
-    background: var(--accent-mint);
-    border: 1px solid var(--accent-mint-border);
-    border-left: 4px solid var(--primary);
-    border-radius: 12px;
-    box-shadow: 0 4px 14px rgba(31, 110, 67, 0.08);
-    max-width: 100%;
+/* Soft Floating Bottom Welcome Flash Message (10s auto-dismiss) */
+.welcome-flash-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    z-index: 9990;
+    width: min(92vw, 620px);
+    transform: translate(-50%, 28px);
+    opacity: 0;
+    pointer-events: none;
+    background: rgba(253, 251, 247, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(31, 110, 67, 0.22);
+    border-radius: 18px;
+    box-shadow: 0 14px 40px rgba(11, 37, 69, 0.14), 0 4px 14px rgba(31, 110, 67, 0.1);
+    overflow: hidden;
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.welcome-label {
-    display: inline-flex;
+[data-theme="dark"] .welcome-flash-toast {
+    background: rgba(22, 29, 24, 0.9);
+    border-color: rgba(163, 230, 53, 0.28);
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.45);
+}
+
+.welcome-flash-toast.visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+    animation: welcome-soft-float 4s ease-in-out infinite 0.8s;
+}
+
+.welcome-flash-toast.hiding {
+    opacity: 0;
+    transform: translate(-50%, 22px) scale(0.98);
+    pointer-events: none;
+    animation: none;
+}
+
+@keyframes welcome-soft-float {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, -4px); }
+}
+
+.welcome-flash-inner {
+    display: flex;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.22rem 0.65rem;
-    border-radius: 50px;
-    background: var(--primary);
-    color: #ffffff;
+    gap: 0.9rem;
+    padding: 0.85rem 1.15rem;
+}
+
+.welcome-flash-icon {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(31, 110, 67, 0.14) 0%, rgba(163, 230, 53, 0.2) 100%);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+}
+
+[data-theme="dark"] .welcome-flash-icon {
+    color: #A3E635;
+}
+
+.welcome-flash-copy {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+}
+
+.welcome-flash-kicker {
     font-family: var(--font-primary);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    white-space: nowrap;
+    color: var(--primary);
+    opacity: 0.85;
 }
 
-.welcome-text {
+[data-theme="dark"] .welcome-flash-kicker {
+    color: #A3E635;
+}
+
+.welcome-flash-message {
     font-family: var(--font-serif);
     font-style: italic;
-    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+    font-size: clamp(1.18rem, 2vw, 1.48rem);
     color: var(--header-color, #0B2545);
-    line-height: 1.3;
+    line-height: 1.25;
     letter-spacing: 0.01em;
+}
+
+.welcome-flash-close {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.welcome-flash-close:hover {
+    background: rgba(31, 110, 67, 0.12);
+    color: var(--primary);
+}
+
+.welcome-flash-progress {
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--primary) 0%, #84cc16 100%);
+    transform-origin: left center;
+    opacity: 0.55;
+}
+
+.welcome-flash-toast.visible .welcome-flash-progress {
+    animation: welcome-flash-countdown 10s linear forwards;
+}
+
+@keyframes welcome-flash-countdown {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+@media (max-width: 960px) {
+    .welcome-flash-toast {
+        bottom: 78px;
+        width: min(94vw, 540px);
+    }
 }
 
 a {

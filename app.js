@@ -36,6 +36,32 @@ document.addEventListener('DOMContentLoaded', () => {
             link.classList.add('active');
         }
     });
+
+    // Soft Floating Welcome Flash Message (auto-disappears after 10 seconds)
+    const welcomeToast = document.getElementById('welcomeFlashToast');
+    if (welcomeToast) {
+        let hideTimer = null;
+        const dismissWelcomeToast = () => {
+            if (hideTimer) clearTimeout(hideTimer);
+            welcomeToast.classList.remove('visible');
+            welcomeToast.classList.add('hiding');
+            setTimeout(() => {
+                welcomeToast.style.display = 'none';
+            }, 800);
+        };
+
+        requestAnimationFrame(() => {
+            setTimeout(() => {
+                welcomeToast.classList.add('visible');
+                hideTimer = setTimeout(dismissWelcomeToast, 10000);
+            }, 120);
+        });
+
+        const closeBtn = document.getElementById('welcomeFlashClose');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', dismissWelcomeToast);
+        }
+    }
 });
 
 // Mobile Menu Toggle
